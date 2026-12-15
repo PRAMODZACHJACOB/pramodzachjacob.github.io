@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "id": "project-space-01",
+      "title": "G-LIM Dishwasher Ad",
+      "category": "Advertisement",
+      "description": "",
+      "link": "/OUT_V2.mp4",
+      "cover": "/glim-cover.jpeg",
+      "style": "coral",
+      "column": 1,
+      "order": 0,
+      "size": "large",
+      "visible": true
+    },
+    {
+      "id": "project-space-02",
+      "title": "UNITY WATCH AD",
+      "category": "Advertisement",
+      "description": "",
+      "link": "/watch_out_v2.mp4",
+      "cover": "/Unity%20Chronograph%20at%20Sunset.png",
+      "style": "aqua",
+      "column": 2,
+      "order": 0,
+      "size": "large",
+      "visible": true
+    },
+    {
+      "id": "project-space-03",
+      "title": "BREWLY COFFEE POWDER",
+      "category": "Advertisement",
+      "description": "",
+      "link": "/Brewly%20ad%20V2.mp4",
+      "cover": "/Brewly%20Golden%20Coffee%20Moment.png",
+      "style": "lilac",
+      "column": 3,
+      "order": 0,
+      "size": "large",
+      "visible": true
+    },
+    {
+      "id": "project-space-04",
+      "title": "AL ANSARI EXCHANGE AD",
+      "category": "Advertisement",
+      "description": "",
+      "link": "/money%20exchange%20ad.mp4",
+      "cover": "/Seamless%20Sunset%20Skyline%20Continuation.png",
+      "style": "peach",
+      "column": 1,
+      "order": 1,
+      "size": "large",
+      "visible": true
+    },
+    {
+      "id": "project-space-05",
+      "title": "YouTube Video",
+      "category": "Video",
+      "description": "",
+      "link": "https://youtu.be/ZN20bsk4-Jg",
+      "cover": "",
+      "style": "mint",
+      "column": 2,
+      "order": 1,
+      "size": "large",
+      "visible": true
+    },
+    {
+      "id": "project-space-06",
+      "title": "EVANIZ ad",
+      "category": "Advertisement",
+      "description": "",
+      "link": "/EVANIZ%20ad.mp4",
+      "cover": "",
+      "style": "blue",
+      "column": 2,
+      "order": 2,
+      "size": "large",
+      "visible": true
+    }
+  ]
+}
