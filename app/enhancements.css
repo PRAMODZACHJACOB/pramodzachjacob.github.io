@@ -13,3 +13,20 @@
 @media(max-width:580px){.ribbon-customize-toggle{bottom:-15px;font-size:10px}.ribbon-settings{right:0;bottom:74px;width:267px;padding:17px 18px}.ribbon-hero{padding-bottom:29px}.work-section .project-grid{grid-template-columns:minmax(0,1fr);gap:23px}.work-section .abstract-art{height:180px}.work-section .project-caption{padding:16px 12px 12px}.work-section .project-caption h3{font-size:14px}.project-edit{width:38px;height:38px}.owner-add-project{padding:11px 18px;font-size:11px}.owner-project-note{font-size:9px;line-height:1.8}.project-dialog{width:calc(100% - 24px);max-height:calc(100dvh - 28px);border-radius:20px}.project-form{padding:24px 22px}.project-form-heading h2{font-size:25px}.project-form-actions .button{font-size:11px;padding:12px 17px}.project-style-picker{gap:12px}.style-swatch{width:28px;height:28px}}
 
 .owner-login{min-height:100dvh;display:grid;place-items:center;padding:28px}.owner-login form{max-width:420px;width:100%;padding:38px;border-radius:28px}.owner-login .eyebrow{margin-top:30px;font-size:8px}.owner-login h1{font-size:38px;letter-spacing:-.06em;margin:8px 0}.owner-login p{font-size:12px;color:var(--muted);margin-bottom:24px}.owner-login .button{width:100%;margin:12px 0 20px}.owner-login form>a:last-child{font-size:11px;color:var(--muted);display:block;text-align:center}.owner-login [role=alert]{color:#ac4260}
+
+
+/* Keep portfolio videos uncropped when the native video control enters fullscreen. */
+.portfolio-video:fullscreen,
+.portfolio-video:-webkit-full-screen {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  object-fit: contain !important;
+  border-radius: 0 !important;
+  background: #000;
+}
+
+.portfolio-video::backdrop {
+  background: #000;
+}
