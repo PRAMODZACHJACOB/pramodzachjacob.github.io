@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TALVO — Talent Meets Opportunity | ATS &amp; Modern CV Builder</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("cv_studio_settings_v1");
+        var upgraded = localStorage.getItem("cv_studio_obsidian_ui_v1");
+        var theme = "dark";
+        if (raw && upgraded) {
+          var s = JSON.parse(raw);
+          theme = s && s.theme === "light" ? "light" : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.setAttribute("data-season", "default");
+        document.documentElement.setAttribute("data-festive", "default");
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.documentElement.setAttribute("data-open-anim", reduceMotion ? "done" : "playing");
+        try {
+          if (!sessionStorage.getItem("cv_studio_guest_entered_v1") && !sessionStorage.getItem("cv_studio_vault_k_v1")) {
+            document.documentElement.classList.add("welcome-gate-active");
+          }
+        } catch (_) {
+          document.documentElement.classList.add("welcome-gate-active");
+        }
+      } catch (_) {
+        document.documentElement.setAttribute("data-theme", "dark");
+        document.documentElement.setAttribute("data-season", "default");
+        document.documentElement.setAttribute("data-festive", "default");
+        var rmFallback = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.documentElement.setAttribute("data-open-anim", rmFallback ? "done" : "playing");
+        document.documentElement.classList.add("welcome-gate-active");
+      }
+      if (document.documentElement.getAttribute("data-open-anim") === "playing") {
+        setTimeout(function () {
+          if (window.__talvoIntroControlled) return;
+          var st = document.documentElement.getAttribute("data-open-anim");
+          if (st !== "done") document.documentElement.setAttribute("data-open-anim", "done");
+        }, 2600);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles/app.css">
+  <link rel="stylesheet" href="styles/cv-templates.css">
+</head>
+<body data-mobile-view="editor" data-active-view="editor">
+  <!-- FULL-SCREEN MINIMAL OPENING ANIMATION (DEFAULT TALVO LOGO) -->
+  <div id="site-open-curtain" class="site-open-curtain" aria-hidden="true" title="Click or press Space to skip">
+    <div class="open-hero-center">
+      <div class="open-logo-stack" id="open-logo-stack">
+        <img class="intro-logo-img intro-logo-regular intro-logo-light" src="assets/logo-light.png" alt="TALVO">
+        <img class="intro-logo-img intro-logo-regular intro-logo-dark" src="assets/logo-dark.png" alt="TALVO">
+      </div>
+
+      <div class="open-min-rule" aria-hidden="true"></div>
+      <div class="open-editorial-title" id="open-curtain-kicker">ATS &amp; Modern Resume Studio</div>
+    </div>
+
+    <div class="open-edge-progress" aria-hidden="true">
+      <div class="open-progress-fill" id="open-progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- WELCOME SCREEN (SIGN IN FIRST, CREATE ACCOUNT & GUEST ENTRY) -->
+  <section id="welcome-auth-screen" class="welcome-screen" aria-label="Welcome to TALVO">
+    <div class="welcome-topbar">
+      <div class="welcome-season-pill" id="welcome-season-badge">Private Encrypted Vault</div>
+      <button type="button" class="btn btn-top-ghost" id="btn-welcome-theme" title="Switch Light / Dark Mode">&#9728; Light</button>
+    </div>
+
+    <div class="welcome-mobile-brand" aria-hidden="true">
+      <img class="sb-logo-img sb-logo-light sb-logo-regular" src="assets/logo-light.png" alt="TALVO">
+      <img class="sb-logo-img sb-logo-dark sb-logo-regular" src="assets/logo-dark.png" alt="TALVO">
+      <span class="welcome-mobile-sub">ATS &amp; Modern Resume Builder</span>
+    </div>
+
+    <div class="welcome-shell">
+      <div class="welcome-hero-panel">
+        <div class="welcome-brand-wrap">
+          <img class="sb-logo-img sb-logo-light sb-logo-regular" src="assets/logo-light.png" alt="TALVO — Talent Meets Opportunity">
+          <img class="sb-logo-img sb-logo-dark sb-logo-regular" src="assets/logo-dark.png" alt="TALVO — Talent Meets Opportunity">
+        </div>
+        <h1 class="welcome-title">Build ATS-Ready Resumes. <span class="hero-accent">Private by Design.</span></h1>
+        <p class="welcome-sub">Sign in to your end-to-end encrypted CV vault or jump straight in with Guest mode. Your account data is encrypted with your password key so neither other users nor admins can read it.</p>
+
+        <div class="welcome-trust-list">
+          <div class="welcome-trust-item">
+            <span class="welcome-trust-ico">&#128274;</span>
+            <div>
+              <strong>Zero-Knowledge AES-256 Vault</strong>
+              <span>Resumes are encrypted in your browser before storage — admins and other users see only unreadable ciphertext.</span>
+            </div>
+          </div>
+          <div class="welcome-trust-item">
+            <span class="welcome-trust-ico">&#9745;</span>
+            <div>
+              <strong>12 Strict ATS &amp; 14 Modern Templates</strong>
+              <span>Live parser preview, Job Description matching, expandable writing boxes, and multi-page OCR import.</span>
+            </div>
+          </div>
+          <div class="welcome-trust-item">
+            <span class="welcome-trust-ico">&#128100;</span>
+            <div>
+              <strong>Instant Guest Session</strong>
+              <span>No account needed to try TALVO immediately — Guest resumes remain isolated from private user vaults.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="welcome-card-panel">
+        <div class="welcome-unlock-banner" id="welcome-unlock-banner" style="display:none">
+          <div>
+            <strong>Private Vault Locked</strong>
+            <div class="muted" id="welcome-unlock-sub" style="font-size:11.5px">Enter your password to decrypt your saved CVs.</div>
+          </div>
+          <button type="button" class="btn btn-sm" id="btn-welcome-unlock-other">Switch Account</button>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Welcome Access Mode">
+          <button type="button" class="auth-tab-btn active" id="welcome-tab-signin" data-welcome-tab="signin" role="tab" aria-selected="true">Sign In</button>
+          <button type="button" class="auth-tab-btn" id="welcome-tab-signup" data-welcome-tab="signup" role="tab" aria-selected="false">Create Account</button>
+        </div>
+
+        <div class="alert alert-warn" id="welcome-feedback-box" style="display:none;margin-bottom:12px"></div>
+
+        <!-- WELCOME FORM: SIGN IN -->
+        <form id="welcome-pane-signin" class="auth-form-pane" autocomplete="on" novalidate>
+          <div class="field">
+            <label for="welcome-in-email">Email Address</label>
+            <input type="email" id="welcome-in-email" placeholder="you@example.com" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="welcome-in-pass">Password (Vault Decryption Key)</label>
+            <div class="auth-pass-wrap">
+              <input type="password" id="welcome-in-pass" placeholder="Enter your password" autocomplete="current-password">
+              <button type="button" class="auth-eye-btn" id="btn-welcome-in-eye" aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <div class="auth-options-row">
+            <label class="auth-chk-label">
+              <input type="checkbox" id="chk-welcome-remember" checked>
+              <span>Keep account active on this device</span>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-cta-gradient auth-submit-btn" id="btn-welcome-signin-submit">Sign In &amp; Unlock Vault</button>
+        </form>
+
+        <!-- WELCOME FORM: CREATE ENCRYPTED ACCOUNT -->
+        <form id="welcome-pane-signup" class="auth-form-pane" style="display:none" autocomplete="on" novalidate>
+          <div class="auth-form-grid">
+            <div class="field full">
+              <label for="welcome-up-name">Full Name</label>
+              <input type="text" id="welcome-up-name" placeholder="e.g. Pramod Zach Jacob" autocomplete="name">
+            </div>
+            <div class="field full">
+              <label for="welcome-up-email">Email Address</label>
+              <input type="email" id="welcome-up-email" placeholder="you@example.com" autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="welcome-up-pass">Password (min 6 chars)</label>
+              <div class="auth-pass-wrap">
+                <input type="password" id="welcome-up-pass" placeholder="Create strong password" autocomplete="new-password">
+                <button type="button" class="auth-eye-btn" id="btn-welcome-up-eye" aria-label="Show password">Show</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="welcome-up-confirm">Confirm Password</label>
+              <input type="password" id="welcome-up-confirm" placeholder="Repeat password" autocomplete="new-password">
+            </div>
+          </div>
+          <div class="muted" style="font-size:11px;line-height:1.4">
+            Zero-knowledge guarantee: your password derives your AES-256 vault key locally and is never readable by admins.
+          </div>
+          <button type="submit" class="btn btn-cta-gradient auth-submit-btn" id="btn-welcome-signup-submit">Create Encrypted Account</button>
+        </form>
+
+        <div class="auth-divider"><span>or enter without an account</span></div>
+
+        <div class="welcome-guest-box">
+          <div class="welcome-guest-meta">
+            <strong>Continue as Guest</strong>
+            <span>Try TALVO right away in an isolated browser workspace</span>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-welcome-guest">Guest Login &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="btn-icon-circle" id="btn-nav-back" title="Go back to previous view" aria-label="Back">&#8592;</button>
+      <button type="button" class="btn btn-top-home" id="btn-nav-home" data-nav-view="home" title="Home &amp; Capabilities Hub" aria-label="Home">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 7.2L8 2.2l6 5"></path>
+          <path d="M3.5 6.3V13.8h3.2V9.8h2.6v4h3.2V6.3"></path>
+        </svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="btn btn-top-ghost" id="btn-quick-new-cv" title="Create a fresh blank CV">+ New File</button>
+      <button type="button" class="btn btn-top-ghost" id="btn-open-import" title="Import CV from PDF, Word .docx, OCR PDF, Images, or JSON">&#8679; Upload</button>
+      <span class="save-pill" id="save-status"><span class="save-dot"></span>Saved &#10003;</span>
+    </div>
+
+    <div class="topbar-center">
+      <!-- 1-Click ATS / Normal Mode Switcher -->
+      <div class="mode-switch" role="group" aria-label="CV Mode Switcher">
+        <button type="button" class="mode-btn active" data-mode="ats" id="btn-mode-ats">
+          <span>&#9745;</span> ATS Resume
+        </button>
+        <button type="button" class="mode-btn" data-mode="normal" id="btn-mode-normal">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="12" height="12" rx="2"></rect>
+            <line x1="6.5" y1="2" x2="6.5" y2="14"></line>
+            <line x1="9" y1="5.5" x2="11.5" y2="5.5"></line>
+            <line x1="9" y1="8.5" x2="11.5" y2="8.5"></line>
+          </svg>
+          Normal Resume
+        </button>
+      </div>
+
+      <button type="button" class="top-score-pill" id="btn-top-ats" title="Open ATS Checker &amp; JD Optimizer">
+        <span aria-hidden="true">&#128737;</span>
+        <span id="top-ats-label">ATS --/100</span>
+        <span class="top-caret">&#9662;</span>
+      </button>
+
+      <button type="button" class="btn btn-top-ghost" id="btn-top-templates" title="Browse &amp; switch CV templates">
+        <span class="muted-top">Template:</span>
+        <strong id="top-tpl-name">ATS Classic</strong>
+        <span class="top-caret">&#9662;</span>
+      </button>
+
+      <span class="top-paper-pill" id="top-paper-pill" title="Active Paper &amp; Text Size">
+        <span class="paper-dot"></span>
+        <span id="top-paper-label">A4 (Auto)</span>
+      </span>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-top-ghost" id="btn-toggle-theme" title="Switch Light / Dark Mode" aria-label="Switch Light or Dark Mode">&#9728; Light</button>
+      <button type="button" class="btn btn-top-auth" id="btn-auth-trigger" title="Sign In, Create Account, or Sync Workspace">
+        <span class="auth-top-badge" id="top-auth-badge" style="display:none"></span>
+        <svg class="auth-top-ico" id="top-auth-ico" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="8" cy="5.2" r="2.7"></circle>
+          <path d="M2.8 13.6c.8-2.4 2.8-3.6 5.2-3.6s4.4 1.2 5.2 3.6"></path>
+        </svg>
+        <span id="top-auth-label">Sign In</span>
+      </button>
+      <button type="button" class="avatar-circle-btn" id="top-avatar-btn" title="Manage Saved CVs &amp; Profile">CV</button>
+      <button type="button" class="btn btn-cta-gradient" id="btn-open-export" title="Download PDF, Word .docx, Plain Text, or JSON">&#11015; Download CV &#9662;</button>
+    </div>
+  </header>
+
+  <!-- MOBILE VIEW SWITCHER -->
+  <nav class="mobile-nav" aria-label="Mobile view">
+    <button type="button" class="mobile-nav-btn" data-mview="editor" data-tab="home">Home</button>
+    <button type="button" class="mobile-nav-btn active" data-mview="editor" data-tab="editor">Editor</button>
+    <button type="button" class="mobile-nav-btn" data-mview="preview">Preview</button>
+    <button type="button" class="mobile-nav-btn" data-mview="editor" data-tab="templates">Templates</button>
+    <button type="button" class="mobile-nav-btn" data-mview="editor" data-tab="ats">ATS</button>
+    <button type="button" class="mobile-nav-btn" data-mview="editor" data-tab="scan">Scan</button>
+    <button type="button" class="mobile-nav-btn" data-mview="editor" data-tab="cover">Letter</button>
+  </nav>
+
+  <!-- MAIN APP SHELL: LEFT SIDEBAR + WORKSPACE STAGE -->
+  <div class="app-shell">
+    <!-- LEFT OBSIDIAN SIDEBAR -->
+    <aside class="app-sidebar" id="app-sidebar">
+      <div class="sb-brand" id="btn-sb-brand" title="TALVO — Open Home Capabilities Hub" role="button" tabindex="0">
+        <img class="sb-logo-img sb-logo-light sb-logo-regular" src="assets/logo-light.png" alt="TALVO — Talent Meets Opportunity">
+        <img class="sb-logo-img sb-logo-dark sb-logo-regular" src="assets/logo-dark.png" alt="TALVO — Talent Meets Opportunity">
+      </div>
+
+      <nav class="sb-nav" aria-label="Workspace Navigation">
+        <button type="button" class="sb-nav-item" data-nav-view="home" data-pane-tab="home">
+          <span class="sb-ico">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 7.2L8 2.2l6 5"></path>
+              <path d="M3.5 6.3V13.8h3.2V9.8h2.6v4h3.2V6.3"></path>
+            </svg>
+          </span>
+          <span>Home</span>
+        </button>
+        <button type="button" class="sb-nav-item" data-nav-view="dashboard" data-pane-tab="dashboard">
+          <span class="sb-ico">&#9638;</span>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="sb-nav-item active" data-nav-view="editor" data-pane-tab="editor">
+          <span class="sb-ico">&#9998;</span>
+          <span>CV Editor</span>
+        </button>
+        <button type="button" class="sb-nav-item" data-nav-view="resumes" data-pane-tab="resumes">
+          <span class="sb-ico">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 4.2a1.4 1.4 0 0 1 1.4-1.4h3l1.3 1.4h4.9A1.4 1.4 0 0 1 14 5.6v6.6a1.4 1.4 0 0 1-1.4 1.4H3.4A1.4 1.4 0 0 1 2 12.2V4.2z"></path>
+            </svg>
+          </span>
+          <span>My Resumes</span>
+          <span class="sb-pill" id="sb-resumes-count">1</span>
+        </button>
+        <button type="button" class="sb-nav-item" data-nav-view="templates" data-pane-tab="templates">
+          <span class="sb-ico">&#9635;</span>
+          <span>Templates</span>
+        </button>
+        <button type="button" class="sb-nav-item" data-nav-view="ats" data-pane-tab="ats">
+          <span class="sb-ico">&#9745;</span>
+          <span>ATS Checker</span>
+          <span class="sb-score-chip" id="tab-ats-badge">--</span>
+        </button>
+        <button type="button" class="sb-nav-item" data-nav-view="scan" data-pane-tab="scan">
+          <span class="sb-ico">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 5V3.5A1.5 1.5 0 0 1 3.5 2H5"></path>
+              <path d="M11 2h1.5A1.5 1.5 0 0 1 14 3.5V5"></path>
+              <path d="M14 11v1.5a1.5 1.5 0 0 1-1.5 1.5H11"></path>
+              <path d="M5 14H3.5A1.5 1.5 0 0 1 2 12.5V11"></path>
+              <line x1="3" y1="8" x2="13" y2="8"></line>
+            </svg>
+          </span>
+          <span>Scan &amp; OCR</span>
+        </button>
+        <button type="button" class="sb-nav-item" data-nav-view="cover" data-pane-tab="cover">
+          <span class="sb-ico">&#9993;</span>
+          <span>Cover Letter</span>
+        </button>
+        <button type="button" class="sb-nav-item" id="btn-manage-cvs">
+          <span class="sb-ico">&#9881;</span>
+          <span>Library &amp; Backups</span>
+        </button>
+      </nav>
+
+      <!-- ACCOUNT & SIGN-IN CARD IN SIDEBAR -->
+      <div class="sb-account-card" id="sb-account-card">
+        <div class="sb-account-row">
+          <span class="sb-account-avatar" id="sb-account-avatar">G</span>
+          <div class="sb-account-info">
+            <strong class="sb-account-name" id="sb-account-name">Guest Account</strong>
+            <span class="sb-account-sub" id="sb-account-sub">Local storage</span>
+          </div>
+          <button type="button" class="sb-account-btn" id="btn-sb-auth">Sign In</button>
+        </div>
+      </div>
+
+      <!-- CURRENT RESUME CARD IN SIDEBAR -->
+      <div class="sb-current-card">
+        <div class="sb-card-kicker">CURRENT RESUME</div>
+        <select id="cv-doc-select" class="sb-doc-select" title="Switch active CV document"></select>
+        <div class="sb-cur-sub" id="sb-cur-headline">Headline not set</div>
+        <div class="sb-cur-mode-row">
+          <span class="sb-mode-tag" id="sb-cur-mode-tag">ATS RESUME</span>
+          <button type="button" class="sb-switch-link" id="btn-sb-switch-mode">Switch to Normal</button>
+        </div>
+        <div class="sb-cur-foot">
+          <span>ATS Score: <strong class="sb-score-txt" id="sb-cur-ats">--/100</strong></span>
+          <span class="muted" id="sb-cur-words">0 words</span>
+        </div>
+      </div>
+
+      <!-- SECTIONS CHECKLIST -->
+      <div class="sb-sections-wrap">
+        <div class="sb-sections-head">
+          <span>SECTIONS</span>
+          <span id="sb-sections-ratio">0/9</span>
+        </div>
+        <div class="sb-sections-list" id="sb-sections-list"></div>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE AREA -->
+    <div class="app-main">
+      <!-- VIEW: HOME / WELCOME HUB -->
+      <section id="panel-home" class="hub-stage" style="display:none">
+        <div class="hub-hero">
+          <div class="hub-eyebrow"><span class="save-dot"></span> <span id="hub-season-tag">RESUME STUDIO</span> &bull; TALVO &bull; TALENT MEETS OPPORTUNITY</div>
+          <h1 class="hub-title">Build a Resume That <span class="hero-accent">Gets Found</span></h1>
+          <p class="hub-sub">Create, optimize, scan PDF/Word/Images with multi-page OCR, and customize ATS-friendly or Modern resumes with TALVO.</p>
+          <div class="hub-cta-row">
+            <button type="button" class="btn btn-cta-gradient hub-cta" id="btn-hub-new">+ Create New Resume</button>
+            <button type="button" class="btn btn-hub-dark hub-cta" id="btn-hub-import">&#8679; Import Existing Resume</button>
+            <button type="button" class="btn btn-hub-dark hub-cta" id="btn-hub-jd">&#8644; Match Resume to Job</button>
+            <button type="button" class="btn btn-hub-dark hub-cta" id="btn-hub-templates">&#9635; Browse Templates</button>
+          </div>
+        </div>
+
+        <div class="hub-cap-head">
+          <span class="hub-kicker">CORE CAPABILITIES</span>
+          <button type="button" class="hub-dash-link" id="btn-hub-dashboard">Open Resume Dashboard &rarr;</button>
+        </div>
+
+        <div class="hub-cap-grid">
+          <div class="cap-card">
+            <div class="cap-icon cap-cyan">&#9998;</div>
+            <h3>Resume Builder</h3>
+            <p>Edit sections, reorder areas, scale &amp; crop photos, and inspect real-time ATS parser preview.</p>
+            <button type="button" class="cap-btn cap-btn-cyan" data-jump-view="editor">Create Resume &rarr;</button>
+          </div>
+          <div class="cap-card">
+            <div class="cap-icon cap-emerald">&#8679;</div>
+            <h3>Import &amp; Convert</h3>
+            <p>Import PDF, Word (.docx), OCR PDF, PNG/JPG scans, or JSON with zero-mistake verification.</p>
+            <button type="button" class="cap-btn cap-btn-emerald" id="btn-cap-import">Import Resume &rarr;</button>
+          </div>
+          <div class="cap-card">
+            <div class="cap-icon cap-amber">&#9745;</div>
+            <h3>ATS Checker</h3>
+            <p>Audit keywords, section structure, action verbs, and quantifiable metrics across ATS parsers.</p>
+            <button type="button" class="cap-btn cap-btn-amber" data-jump-view="ats">Check ATS &rarr;</button>
+          </div>
+          <div class="cap-card">
+            <div class="cap-icon cap-blue">&#8644;</div>
+            <h3>Job Match &amp; Optimizer</h3>
+            <p>Paste a Job Description and tailor skills, headline, summary &amp; bullets with Non-Optimized toggle.</p>
+            <button type="button" class="cap-btn cap-btn-blue" id="btn-cap-jd">Match to Job &rarr;</button>
+          </div>
+          <div class="cap-card">
+            <div class="cap-icon cap-violet">&#9635;</div>
+            <h3>Templates</h3>
+            <p>Browse 12 strict ATS templates &amp; 14 category-wise Modern templates with live hover preview.</p>
+            <button type="button" class="cap-btn cap-btn-violet" data-jump-view="templates">View Templates &rarr;</button>
+          </div>
+          <div class="cap-card">
+            <div class="cap-icon cap-slate">&#9993;</div>
+            <h3>Cover Letter &amp; Analytics</h3>
+            <p>Generate AI Polished or Humanised cover letters or review full workspace metrics in Dashboard.</p>
+            <button type="button" class="cap-btn cap-btn-slate" data-jump-view="dashboard">Open Dashboard &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: RESUME DASHBOARD -->
+      <section id="panel-dashboard" class="hub-stage" style="display:none">
+        <div class="dash-card dash-hero-card">
+          <div class="dash-card-head">
+            <div class="dash-kicker"><span aria-hidden="true">&#128196;</span> CURRENT RESUME</div>
+            <button type="button" class="btn btn-cta-gradient" id="btn-dash-edit">Edit Document &rarr;</button>
+          </div>
+          <div class="dash-hero-grid" id="dash-current-summary"></div>
+        </div>
+
+        <div class="dash-kpi-grid" id="dash-kpi-grid"></div>
+
+        <div class="hub-cap-head" style="margin-top:20px">
+          <span class="hub-kicker">QUICK ACTIONS</span>
+        </div>
+        <div class="dash-quick-grid">
+          <button type="button" class="quick-tile" id="btn-qa-new">
+            <span class="cap-icon cap-cyan">+</span>
+            <strong>New File</strong>
+            <span>Create a clean blank ATS resume in local workspace storage.</span>
+          </button>
+          <button type="button" class="quick-tile" id="btn-qa-import">
+            <span class="cap-icon cap-emerald">&#8679;</span>
+            <strong>Import Resume</strong>
+            <span>Upload PDF, DOCX, OCR PDF, TXT or JSON with Verification Studio.</span>
+          </button>
+          <button type="button" class="quick-tile" data-jump-view="templates">
+            <span class="cap-icon cap-violet">&#9635;</span>
+            <strong>Templates</strong>
+            <span>Browse 12 ATS &amp; 14 category-wise Modern templates &amp; custom accents.</span>
+          </button>
+          <button type="button" class="quick-tile" data-jump-view="ats">
+            <span class="cap-icon cap-amber">&#9745;</span>
+            <strong>ATS Checker</strong>
+            <span>Simulate ATS parsing, keyword match, and 1-click CV optimization.</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW: MY RESUMES LIBRARY -->
+      <section id="panel-resumes" class="hub-stage" style="display:none">
+        <div class="dash-card">
+          <div class="dash-card-head" style="flex-wrap:wrap;gap:10px">
+            <div>
+              <h2 style="margin:0;font-size:18px">My Resumes &amp; Sample Templates</h2>
+              <div class="muted">All CVs auto-save locally in your browser with Non-Optimized &amp; Optimized variants preserved.</div>
+            </div>
+            <div class="inline-actions">
+              <button type="button" class="btn btn-cta-gradient" id="btn-resumes-new">+ New Blank CV</button>
+              <button type="button" class="btn" id="btn-resumes-dup">Duplicate Active</button>
+              <button type="button" class="btn" id="btn-resumes-import">Import File</button>
+            </div>
+          </div>
+          <div id="resumes-account-banner" class="resumes-account-banner"></div>
+          <div id="resumes-grid-saved" class="resumes-grid" style="margin-top:14px"></div>
+        </div>
+
+        <div class="dash-card" style="margin-top:16px">
+          <div class="dash-card-head">
+            <h3 style="margin:0;font-size:15px">Pre-Filled Industry Sample CVs (1-Click Start)</h3>
+          </div>
+          <div id="resumes-grid-samples" class="resumes-grid" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- SPLIT WORKSPACE (EDITOR / TEMPLATES / ATS / SCAN / COVER LETTER + A4 DOCUMENT STAGE) -->
+      <main class="workspace" id="workspace-split">
+        <!-- LEFT PANE: FORM / TEMPLATES / ATS / SCANNER / COVER LETTER -->
+        <section class="left-pane">
+          <div class="left-scroll">
+            <!-- TAB: TEMPLATES & STYLING PANEL (Also shown compactly inside Editor) -->
+            <div id="panel-templates" style="display:none">
+              <div class="section-header-bar">
+                <div>
+                  <h2 class="pane-h2">Template &amp; Style Gallery</h2>
+                  <p class="muted" style="margin:2px 0 0">Hover any template to preview live on A4 stage, or filter Modern layouts by category.</p>
+                </div>
+              </div>
+              <div id="templates-gallery-mount"></div>
+            </div>
+
+            <!-- TAB 1: EDITOR -->
+            <div id="panel-editor">
+              <!-- Template & Page Style Bar -->
+              <div class="template-bar">
+                <div class="template-bar-head">
+                  <div class="inline-actions" style="flex:1;min-width:0;flex-wrap:wrap">
+                    <strong style="font-size:12.5px;white-space:nowrap" id="tpl-mode-label">ATS (12)</strong>
+                    <select id="sel-normal-category" class="btn btn-sm" title="Filter templates by job category" style="display:none;max-width:170px"></select>
+                    <div class="tpl-dropdown" id="tpl-dropdown">
+                      <button type="button" class="btn btn-sm tpl-dd-trigger" id="btn-tpl-dd" aria-haspopup="listbox" aria-expanded="false" title="Choose a template — hover items to preview live">
+                        <span id="btn-tpl-dd-label">ATS Classic</span>
+                        <span class="tpl-dd-caret">&#9662;</span>
+                      </button>
+                      <div class="tpl-dd-menu" id="tpl-dd-menu" role="listbox" style="display:none"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="muted tpl-active-desc" id="tpl-active-desc"></div>
+
+                <div class="template-page-row">
+                  <div class="inline-actions">
+                    <label class="tpl-mini-label" for="sel-paper">Paper</label>
+                    <select id="sel-paper" class="btn btn-sm" title="Paper size">
+                      <option value="A4">A4</option>
+                      <option value="Letter">Letter</option>
+                    </select>
+                    <label class="tpl-mini-label" for="sel-scale">Text</label>
+                    <select id="sel-scale" class="btn btn-sm" title="Font size">
+                      <option value="compact">Compact</option>
+                      <option value="medium">Standard</option>
+                      <option value="comfortable">Large</option>
+                    </select>
+                  </div>
+
+                  <div class="style-row" id="normal-style-row">
+                    <div class="accent-label-col">
+                      <span class="muted" style="font-weight:700">Accent Color</span>
+                      <span class="accent-live-pill" title="Active CV accent color">
+                        <span class="accent-live-dot" id="accent-color-dot"></span>
+                        <span id="accent-color-hex">#2563EB</span>
+                      </span>
+                    </div>
+                    <div class="radial-color-wheel" aria-label="Accent color wheel">
+                      <div class="color-swatches radial-swatches-layer" id="color-swatches"></div>
+                      <label class="radial-center-picker" id="wrap-accent-color" title="Choose more colors (custom color picker)">
+                        <span class="radial-center-orb"></span>
+                        <input type="color" id="input-accent-color" value="#2563eb" aria-label="Choose custom accent color">
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Guided Completion Meter & Quick-Jump Section Bar -->
+              <div class="editor-nav-card" id="editor-nav-strip">
+                <div class="editor-progress-head">
+                  <div class="inline-actions">
+                    <strong style="font-size:12px">CV Progress</strong>
+                    <span class="badge badge-green" id="editor-progress-badge">100% Ready</span>
+                  </div>
+                  <div class="inline-actions">
+                    <button type="button" class="btn btn-sm" id="btn-jump-jd-opt" title="Tailor &amp; optimize this CV for a Job Description">Optimize for JD</button>
+                    <button type="button" class="btn btn-sm" id="btn-editor-non-optimized" title="Use original non-optimized CV">Non-Optimized</button>
+                    <button type="button" class="btn btn-sm" id="btn-toggle-all-sections" title="Expand or collapse all CV sections">Expand All</button>
+                  </div>
+                </div>
+                <div class="editor-progress-track">
+                  <div class="editor-progress-fill" id="editor-progress-fill" style="width:100%"></div>
+                </div>
+                <div class="editor-jump-pills" id="editor-jump-pills" role="navigation" aria-label="Jump to CV section"></div>
+              </div>
+
+              <!-- Dynamic Editor Accordion Sections -->
+              <div id="editor-sections"></div>
+            </div>
+
+        <!-- TAB 2: ATS COMPATIBILITY CHECKER & JD KEYWORD MATCHER -->
+        <div id="panel-ats" style="display:none">
+          <div class="score-hero">
+            <div class="score-ring" id="ats-score-ring">--</div>
+            <div>
+              <h3 style="margin:0 0 4px;font-size:16px">ATS Compatibility Score</h3>
+              <p class="muted" id="ats-score-summary" style="margin:0"></p>
+            </div>
+          </div>
+
+          <div class="check-list" id="ats-check-list"></div>
+
+          <div class="section-card open" style="margin-top:16px">
+            <div class="section-header" style="cursor:default">
+              <div class="section-title">Job Description Match &amp; CV Optimizer</div>
+              <span class="badge badge-blue" id="jd-match-badge">Paste JD below</span>
+            </div>
+            <div class="section-body">
+              <div class="field">
+                <label for="jd-input">Paste Target Job Description</label>
+                <textarea id="jd-input" rows="5" placeholder="Paste the job posting requirements, responsibilities, and skills here to analyze keyword gaps and optimize your CV..."></textarea>
+              </div>
+              <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                <button type="button" class="btn btn-ats btn-sm" id="btn-build-jd-opt">Optimize CV for JD</button>
+                <button type="button" class="btn btn-sm" id="btn-non-optimized" title="Switch back to non-optimized CV">Non-Optimized</button>
+                <button type="button" class="btn btn-sm btn-ats" id="btn-reapply-optimized" style="display:none" title="Switch to optimized CV">Back to Optimized</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-run-jd">Analyze Keyword Match</button>
+                <button type="button" class="btn btn-sm" id="btn-clear-jd">Clear</button>
+              </div>
+              <div id="jd-optimizer-plan" style="margin-top:12px"></div>
+              <div id="jd-results" style="margin-top:12px"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: IMAGE OCR & ZERO-MISTAKE VERIFICATION STUDIO -->
+        <div id="panel-scan" style="display:none">
+          <div class="alert alert-info" id="ocr-engine-status">
+            <strong>Zero-Mistake CV File &amp; Image Scanner:</strong> Checking local OCR engine...
+          </div>
+
+          <div class="dropzone" id="ocr-dropzone">
+            <div style="font-size:14px;font-weight:700;margin-bottom:4px">Drop CV Images, PDF, Word (.docx), or Text Files Here</div>
+            <div class="muted">Supports multi-page images (PNG, JPG, WebP), PDFs (text &amp; scanned), DOCX, TXT, or paste screenshots with Ctrl+V</div>
+            <input type="file" id="ocr-file-input" accept="image/*,.pdf,.docx,.txt" multiple style="display:none">
+            <input type="file" id="ocr-add-more-input" accept="image/*,.pdf" multiple style="display:none">
+          </div>
+
+          <div class="ocr-queue-bar" id="ocr-queue-bar" style="display:none">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <strong style="font-size:12.5px" id="ocr-queue-title">CV Pages (0)</strong>
+              <div class="inline-actions">
+                <button type="button" class="btn btn-sm" id="btn-ocr-add-more">+ Add More Pages</button>
+                <button type="button" class="btn btn-sm btn-danger" id="btn-ocr-clear-pages">Clear</button>
+                <button type="button" class="btn btn-sm btn-primary" id="btn-ocr-scan-all">Scan All Pages</button>
+              </div>
+            </div>
+            <div class="ocr-queue-list" id="ocr-queue-list"></div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
+            <select id="ocr-layout-mode" class="btn btn-sm" title="Column reading strategy">
+              <option value="auto">Auto-Detect Columns</option>
+              <option value="single">Single Column CV</option>
+              <option value="two-col">Two-Column CV (Left + Right)</option>
+            </select>
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;cursor:pointer">
+              <input type="checkbox" id="ocr-enhance" checked> Enhance Photo Contrast
+            </label>
+            <button type="button" class="btn btn-sm" id="btn-ocr-rescan" style="display:none" title="Re-run visual OCR on all pages (helpful if PDF text was noisy or column layout changed)">Re-Scan Pages (OCR)</button>
+            <button type="button" class="btn btn-sm" id="btn-ocr-paste-mode">Paste Text Instead</button>
+            <button type="button" class="btn btn-sm" id="btn-ocr-ai-settings" style="margin-left:auto">AI Vision Settings</button>
+          </div>
+
+          <div id="ocr-ai-bar" style="display:none;margin-top:10px" class="repeat-item">
+            <div class="form-grid">
+              <div class="field">
+                <label>AI Vision Provider (Optional — for stylized/complex images)</label>
+                <select id="ocr-ai-provider">
+                  <option value="gemini">Google Gemini Vision (Best Accuracy)</option>
+                  <option value="openai">OpenAI Vision</option>
+                  <option value="ocrspace">OCR.space Engine 2 (Free Cloud OCR Key)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Model</label>
+                <input type="text" id="ocr-ai-model" placeholder="gemini-2.5-flash or gpt-4o-mini">
+              </div>
+              <div class="field full">
+                <label>API Key (saved locally in your browser only)</label>
+                <input type="password" id="ocr-ai-key" placeholder="Paste API key if using AI Vision OCR">
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+              <button type="button" class="btn btn-sm btn-primary" id="btn-save-ai-settings">Save Settings</button>
+              <button type="button" class="btn btn-sm btn-ats" id="btn-run-ai-ocr">Scan Current Image with AI Vision</button>
+            </div>
+          </div>
+
+          <div id="ocr-paste-box" style="display:none;margin-top:10px" class="repeat-item">
+            <div class="field">
+              <label>Paste Raw Resume Text to Parse &amp; Verify</label>
+              <textarea id="ocr-raw-paste-input" rows="6" placeholder="Paste text from a PDF, LinkedIn profile, or document here..."></textarea>
+            </div>
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-parse-pasted-text">Parse &amp; Verify Fields</button>
+            </div>
+          </div>
+
+          <div id="ocr-progress" class="alert alert-warn" style="display:none;margin-top:10px"></div>
+
+          <!-- SIDE-BY-SIDE VERIFICATION STUDIO -->
+          <div id="ocr-verification-studio" style="display:none">
+            <div class="ocr-review-grid">
+              <div class="ocr-img-panel">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:#e2e8f0;font-size:12px">
+                  <span id="ocr-engine-badge">OCR Preview</span>
+                  <button type="button" class="btn btn-sm btn-dark" id="btn-toggle-raw-edit">Edit Raw OCR Text</button>
+                </div>
+                <div class="ocr-page-tabs" id="ocr-page-tabs"></div>
+                <img id="ocr-preview-img" alt="Uploaded CV preview">
+                <div id="ocr-raw-editor-wrap" style="display:none;text-align:left">
+                  <textarea id="ocr-raw-detected" rows="18" style="width:100%;font-family:monospace;font-size:12px;padding:8px;border-radius:6px"></textarea>
+                  <button type="button" class="btn btn-sm btn-primary" id="btn-reparse-raw" style="margin-top:6px">Re-Parse Edited Text</button>
+                </div>
+              </div>
+
+              <div class="ocr-fields-panel" id="ocr-fields-panel"></div>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:flex-end">
+              <button type="button" class="btn btn-primary" id="btn-ocr-merge">Add / Merge into Current CV</button>
+              <button type="button" class="btn btn-ats" id="btn-ocr-convert-ats">Convert to ATS-Friendly CV</button>
+              <button type="button" class="btn btn-dark" id="btn-ocr-convert-normal">Convert to Normal Modern CV</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: COVER LETTER STUDIO (AI POLISHED & HUMANISED) -->
+        <div id="panel-cover" style="display:none">
+          <div class="section-card open">
+            <div class="section-header" style="cursor:default">
+              <div class="section-title">
+                <span>Writing Style (2 Options)</span>
+                <span class="badge" id="cl-voice-badge">AI Polished</span>
+              </div>
+              <span class="muted" id="cl-word-count" style="font-size:11.5px">0 words</span>
+            </div>
+            <div class="section-body">
+              <div class="cl-mode-switch" role="group" aria-label="Cover letter writing mode">
+                <button type="button" class="cl-mode-btn active" id="btn-cl-mode-ai" data-cl-mode="ai">
+                  <strong>AI Polished</strong>
+                  <span>Structured executive impact &amp; keyword alignment</span>
+                </button>
+                <button type="button" class="cl-mode-btn" id="btn-cl-mode-humanised" data-cl-mode="humanised">
+                  <strong>Humanised</strong>
+                  <span>Warm conversational voice, zero AI buzzwords</span>
+                </button>
+              </div>
+
+              <div class="form-grid" style="margin-top:10px">
+                <div class="field">
+                  <label>Company Name</label>
+                  <input type="text" id="cl-company" placeholder="e.g. Acme Studio / Google">
+                </div>
+                <div class="field">
+                  <label>Target Role / Job Title</label>
+                  <input type="text" id="cl-job-title" placeholder="e.g. Senior Compositor">
+                </div>
+                <div class="field">
+                  <label>Recipient / Hiring Manager</label>
+                  <input type="text" id="cl-recipient" placeholder="Hiring Manager">
+                </div>
+                <div class="field">
+                  <label>Sign-Off Closing</label>
+                  <input type="text" id="cl-signoff" placeholder="Sincerely, / Warm regards,">
+                </div>
+                <div class="field full">
+                  <label>Job Description or Key Notes (Optional — improves tailoring)</label>
+                  <textarea id="cl-jd" rows="2" placeholder="Paste target role requirements or specific reason you want to join..."></textarea>
+                </div>
+              </div>
+
+              <div class="cl-actions-row">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-cl-generate">Generate Draft</button>
+                <button type="button" class="btn btn-sm" id="btn-cl-rewrite">Convert to Humanised</button>
+                <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;cursor:pointer">
+                  <input type="checkbox" id="chk-cl-use-cloud"> Use Cloud AI Key
+                </label>
+                <div class="inline-actions" style="margin-left:auto">
+                  <button type="button" class="btn btn-sm" id="btn-cl-copy">Copy</button>
+                  <button type="button" class="btn btn-sm btn-ats" id="btn-cl-pdf">PDF</button>
+                  <button type="button" class="btn btn-sm btn-dark" id="btn-cl-docx">.docx</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-card open">
+            <div class="section-header" style="cursor:default">
+              <div class="section-title"><span>Edit Cover Letter Content</span></div>
+              <span class="muted" style="font-size:11px">Synced live with preview</span>
+            </div>
+            <div class="section-body">
+              <div class="field" style="margin-bottom:8px">
+                <label>Opening Paragraph</label>
+                <textarea id="cl-opening" rows="3" placeholder="Opening hook explaining why you're reaching out..."></textarea>
+              </div>
+              <div class="field" style="margin-bottom:8px">
+                <label>Main Body Paragraphs (Separate paragraphs with a blank line)</label>
+                <textarea id="cl-body" rows="7" placeholder="Key experience proof, measurable outcomes, and skill fit..."></textarea>
+              </div>
+              <div class="field">
+                <label>Closing Paragraph</label>
+                <textarea id="cl-closing" rows="2" placeholder="Polite call to action..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANE: A4 DOCUMENT STAGE -->
+    <section class="right-pane">
+      <div class="preview-toolbar">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0">
+          <span class="stage-dot-title"><span class="stage-icon">&#128196;</span> A4 Document Stage</span>
+          <span class="badge badge-green" id="preview-mode-badge">ATS-FRIENDLY</span>
+          <span class="muted" id="preview-template-name" style="font-weight:600;color:var(--text)">ATS Classic</span>
+          <span class="badge badge-amber" id="preview-hover-badge" style="display:none">Hover Preview</span>
+        </div>
+        <div class="inline-actions">
+          <span class="stage-dim-badge" id="stage-dim-badge">A4 (210&times;297MM)</span>
+          <div class="stage-move-group" id="stage-move-group" role="group" aria-label="Move CV elements">
+            <span class="stage-move-label">Move:</span>
+            <button type="button" class="stage-move-btn" data-arrange-kind="words" title="Drag or step individual words anywhere on the CV">Words</button>
+            <button type="button" class="stage-move-btn" data-arrange-kind="paragraphs" title="Drag or reorder paragraphs, bullets, skills, and job entries">Paragraphs</button>
+            <button type="button" class="stage-move-btn" data-arrange-kind="sections" title="Drag or reorder CV sections and areas">Sections</button>
+          </div>
+          <button type="button" class="btn btn-sm" id="btn-toggle-arrange" style="display:none" title="Toggle CV Move Mode">Move CV</button>
+          <button type="button" class="btn btn-sm" id="btn-reset-layout" style="display:none" title="Reset section areas &amp; order to template defaults">Reset Layout</button>
+          <button type="button" class="btn btn-sm" id="btn-toggle-raw-ats">Raw ATS Text</button>
+          <select id="sel-zoom" class="btn btn-sm" title="Preview zoom">
+            <option value="fit">Auto Fit</option>
+            <option value="0.65">65%</option>
+            <option value="0.8">80%</option>
+            <option value="0.95">95%</option>
+            <option value="1">100%</option>
+          </select>
+          <button type="button" class="btn btn-sm btn-primary" id="btn-preview-pdf" title="Print or Save as Selectable-Text PDF">Save PDF</button>
+        </div>
+      </div>
+
+      <div class="arrange-hint-bar" id="arrange-hint-bar" style="display:none">
+        <div class="arrange-bar-left">
+          <span class="badge badge-blue" id="arrange-mode-tag">MOVE: WORDS</span>
+          <span class="arrange-tip-text" id="arrange-tip-text">Drag any word directly to another spot on your CV — or click a word to move left/right.</span>
+        </div>
+        <div class="arrange-bar-right">
+          <span class="arrange-word-bar" id="arrange-word-bar" style="display:none">
+            <span class="arrange-word-chip" id="arrange-selected-word">""</span>
+            <button type="button" class="btn btn-sm" id="btn-word-left" title="Move selected word left (Left Arrow)">&larr;</button>
+            <button type="button" class="btn btn-sm" id="btn-word-right" title="Move selected word right (Right Arrow)">&rarr;</button>
+            <button type="button" class="btn btn-sm" id="btn-word-place" title="Click any destination word or paragraph to move this word there">Place</button>
+            <button type="button" class="btn btn-sm" id="btn-word-clear" title="Clear selection">&#10005;</button>
+          </span>
+          <button type="button" class="btn btn-sm" id="btn-split-summary-para" style="display:none" title="Split Summary sentences into movable paragraphs">Split Summary</button>
+          <button type="button" class="btn btn-sm btn-primary" id="btn-finish-arrange">Done</button>
+        </div>
+      </div>
+
+      <div class="preview-stage" id="preview-stage">
+        <div class="stage-page-chip" id="stage-page-chip"><span class="save-dot"></span> A4 PAGE PREVIEW</div>
+        <div class="preview-scaler" id="preview-scaler"></div>
+        <pre class="ats-raw-box" id="ats-raw-view" style="display:none"></pre>
+        <button type="button" class="stage-pdf-fab" id="btn-stage-fab-pdf" title="Quick Save Selectable PDF">&#128196;</button>
+      </div>
+    </section>
+  </main>
+    </div>
+  </div>
+
+  <!-- MODAL: SAVED CVS / SAMPLE CVS / JSON IMPORT -->
+  <div class="modal-backdrop" id="modal-cvs">
+    <div class="modal">
+      <div class="modal-header">
+        <strong>Manage CVs, Samples &amp; Backups</strong>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-cvs">Close</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-new-blank-cv">+ Blank CV</button>
+          <button type="button" class="btn btn-sm" id="btn-dup-cv">Duplicate Current CV</button>
+          <label class="btn btn-sm" style="cursor:pointer">
+            Import JSON Backup
+            <input type="file" id="input-import-json" accept=".json,application/json" style="display:none">
+          </label>
+        </div>
+        <h4 style="margin:0 0 8px;font-size:13px">Your Saved CVs (Auto-saved in browser)</h4>
+        <div id="saved-cvs-list" style="margin-bottom:16px"></div>
+        <h4 style="margin:0 0 8px;font-size:13px">Pre-filled Sample CVs (1-Click Load)</h4>
+        <div id="sample-cvs-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMPORT (PDF, WORD .DOCX, OCR PDF, IMAGES & JSON) -->
+  <div class="modal-backdrop" id="modal-import">
+    <div class="modal">
+      <div class="modal-header">
+        <strong>Import CV Document</strong>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-import">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-info" style="margin-bottom:12px">
+          Select how to import your existing resume — extracted details open in Verification Studio before updating your CV.
+        </div>
+        <div class="check-list">
+          <div class="check-row">
+            <div>
+              <strong>PDF Document (.pdf)</strong>
+              <div class="muted">Reads selectable-text PDF CVs cleanly and renders page previews (auto-falls back to OCR if scanned).</div>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-imp-pdf">Import PDF</button>
+            <input type="file" id="input-imp-pdf" accept=".pdf,application/pdf" multiple style="display:none">
+          </div>
+          <div class="check-row">
+            <div>
+              <strong>Microsoft Word (.docx)</strong>
+              <div class="muted">Extracts sections, headings, experience, and bullet points directly from Word documents.</div>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-imp-docx">Import Word</button>
+            <input type="file" id="input-imp-docx" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none">
+          </div>
+          <div class="check-row">
+            <div>
+              <strong>OCR PDF (Scanned / Image PDF)</strong>
+              <div class="muted">Forces full visual OCR across every PDF page — ideal for scanned PDFs or PDFs with noisy embedded text.</div>
+            </div>
+            <button type="button" class="btn btn-ats" id="btn-imp-ocr-pdf">Import OCR PDF</button>
+            <input type="file" id="input-imp-ocr-pdf" accept=".pdf,application/pdf" multiple style="display:none">
+          </div>
+          <div class="check-row">
+            <div>
+              <strong>Images, Text &amp; JSON Backup</strong>
+              <div class="muted">Upload PNG/JPG screenshots, .txt files, or restore a saved CV Studio .json backup.</div>
+            </div>
+            <div class="inline-actions">
+              <button type="button" class="btn btn-sm" id="btn-imp-images">Images / TXT</button>
+              <button type="button" class="btn btn-sm" id="btn-imp-json">JSON Backup</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EXPORT -->
+  <div class="modal-backdrop" id="modal-export">
+    <div class="modal">
+      <div class="modal-header">
+        <strong>Export CV Document</strong>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-export">Close</button>
+      </div>
+      <div class="modal-body">
+        <div id="export-ats-warning" class="alert alert-warn" style="display:none">
+          You are currently in <strong>Normal / Modern</strong> visual mode. For online job portals using ATS parsers, switch to <strong>ATS-Friendly</strong> mode first (1 click) for guaranteed text parsing!
+        </div>
+        <div class="check-list">
+          <div class="check-row">
+            <div>
+              <strong>PDF Document (Selectable Vector Text)</strong>
+              <div class="muted">Opens Chrome Print dialog — choose <em>Save as PDF</em> (sidebar colors &amp; page margins format automatically). 100% ATS text-selectable.</div>
+            </div>
+            <button type="button" class="btn btn-ats" id="btn-exp-pdf">Save PDF</button>
+          </div>
+          <div class="check-row">
+            <div>
+              <strong>Microsoft Word (.docx)</strong>
+              <div class="muted">Genuine OpenXML Word document compatible with Word, Google Docs, and all ATS portals.</div>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-exp-docx">Download .docx</button>
+          </div>
+          <div class="check-row">
+            <div>
+              <strong>Plain Text (.txt)</strong>
+              <div class="muted">Pure linear ATS text extract for quick copy-paste into online application forms.</div>
+            </div>
+            <button type="button" class="btn" id="btn-exp-txt">Download .txt</button>
+          </div>
+          <div class="check-row">
+            <div>
+              <strong>CV Studio Backup (.json)</strong>
+              <div class="muted">Portable JSON backup — open seamlessly in CV Studio Web or the CV Studio Android app.</div>
+            </div>
+            <button type="button" class="btn" id="btn-exp-json">Download .json</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PHOTO CROP, SCALE & TRANSFORM -->
+  <div class="modal-backdrop" id="modal-photo-crop">
+    <div class="modal" style="max-width:480px">
+      <div class="modal-header">
+        <strong>Crop, Scale, Transform &amp; Background</strong>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-photo-crop">Cancel</button>
+      </div>
+      <div class="modal-body">
+        <div class="crop-stage-wrap">
+          <div class="crop-frame" id="crop-frame-box" title="Drag image to crop/reposition · Scroll wheel to zoom in/out">
+            <canvas id="photo-crop-canvas" width="260" height="260"></canvas>
+            <div class="crop-guide-ring" id="crop-guide-ring"></div>
+          </div>
+          <div class="muted" id="crop-stage-hint" style="font-size:11px">Drag photo to reposition &middot; Scroll or slide down to 25% to zoom out</div>
+        </div>
+
+        <div class="crop-controls-grid">
+          <div class="crop-slider-row">
+            <label for="crop-scale">Scale / Zoom (25% – 300%) <span id="crop-scale-val">100%</span></label>
+            <input type="range" id="crop-scale" min="0.25" max="3" step="0.02" value="1">
+          </div>
+          <div class="crop-slider-row">
+            <label for="crop-angle">Fine Rotate <span id="crop-angle-val">0&deg;</span></label>
+            <input type="range" id="crop-angle" min="-45" max="45" step="1" value="0">
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+            <div class="inline-actions">
+              <button type="button" class="btn btn-sm" id="btn-crop-fit" title="Zoom out to fit full photo">Fit</button>
+              <button type="button" class="btn btn-sm" id="btn-crop-rot-left" title="Rotate Left 90 deg">-90&deg;</button>
+              <button type="button" class="btn btn-sm" id="btn-crop-rot-right" title="Rotate Right 90 deg">+90&deg;</button>
+              <button type="button" class="btn btn-sm" id="btn-crop-flip-h" title="Flip Horizontal">Flip H</button>
+              <button type="button" class="btn btn-sm" id="btn-crop-flip-v" title="Flip Vertical">Flip V</button>
+              <button type="button" class="btn btn-sm" id="btn-crop-reset">Reset</button>
+            </div>
+            <select id="sel-crop-shape" class="btn btn-sm" title="Photo shape">
+              <option value="circle">Circle</option>
+              <option value="rounded">Rounded</option>
+              <option value="square">Square</option>
+            </select>
+          </div>
+
+          <div class="crop-bg-section">
+            <div class="crop-bg-header">
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer">
+                <input type="checkbox" id="chk-crop-bg-remove">
+                Remove Background
+              </label>
+              <div class="inline-actions" id="crop-bg-refine-actions">
+                <button type="button" class="btn btn-sm" id="btn-crop-bg-pick" title="Tap a background spot on the photo to erase it">Tap BG Point</button>
+                <button type="button" class="btn btn-sm" id="btn-crop-bg-clear" style="display:none" title="Clear tapped background points">Clear Pts</button>
+              </div>
+            </div>
+
+            <div class="crop-slider-row" id="crop-bg-tolerance-row" style="display:none">
+              <label for="crop-bg-tolerance">Edge Sensitivity <span id="crop-bg-tol-val">36</span></label>
+              <input type="range" id="crop-bg-tolerance" min="10" max="85" step="1" value="36">
+            </div>
+
+            <div class="crop-bg-color-row">
+              <span style="font-size:11.5px;font-weight:600;color:var(--text-muted)">Backdrop Color:</span>
+              <div class="crop-bg-swatches" id="crop-bg-swatches"></div>
+              <label class="color-picker-circle" id="wrap-crop-bg-color" title="Custom background color">
+                <span class="color-picker-dot" id="crop-bg-color-dot"></span>
+                <input type="color" id="crop-bg-color-picker" value="#ffffff" aria-label="Custom background color">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+          <button type="button" class="btn btn-sm" data-close-modal="modal-photo-crop">Cancel</button>
+          <button type="button" class="btn btn-sm btn-primary" id="btn-crop-apply">Apply Photo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SIGN IN & ZERO-KNOWLEDGE ACCOUNTS -->
+  <div class="modal-backdrop" id="modal-auth">
+    <div class="modal modal-auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <div class="modal-header">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="auth-modal-emblem" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="5.2" r="2.7"></circle>
+              <path d="M2.8 13.6c.8-2.4 2.8-3.6 5.2-3.6s4.4 1.2 5.2 3.6"></path>
+            </svg>
+          </span>
+          <strong id="auth-modal-title">TALVO Account &amp; Workspace Vault</strong>
+        </div>
+        <button type="button" class="btn btn-sm" data-close-modal="modal-auth">Close</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="alert alert-warn" id="auth-feedback-box" style="display:none;margin-bottom:12px"></div>
+
+        <!-- VIEW A: SIGNED OUT (SIGN IN / CREATE ACCOUNT) -->
+        <div id="auth-view-signedout">
+          <div class="auth-tabs" role="tablist" aria-label="Authentication Options">
+            <button type="button" class="auth-tab-btn active" id="auth-tab-signin" data-auth-tab="signin" role="tab" aria-selected="true">Sign In</button>
+            <button type="button" class="auth-tab-btn" id="auth-tab-signup" data-auth-tab="signup" role="tab" aria-selected="false">Create Account</button>
+          </div>
+
+          <div id="auth-saved-accounts-wrap" class="auth-saved-wrap" style="display:none">
+            <div class="auth-mini-kicker">SAVED ACCOUNTS ON THIS DEVICE</div>
+            <div id="auth-saved-accounts-list" class="auth-saved-list"></div>
+          </div>
+
+          <!-- TAB 1: SIGN IN -->
+          <form id="auth-pane-signin" class="auth-form-pane" autocomplete="on" novalidate>
+            <div class="field">
+              <label for="auth-in-email">Email Address</label>
+              <input type="email" id="auth-in-email" placeholder="you@example.com" autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="auth-in-pass">Password</label>
+              <div class="auth-pass-wrap">
+                <input type="password" id="auth-in-pass" placeholder="Enter your password" autocomplete="current-password">
+                <button type="button" class="auth-eye-btn" id="btn-auth-in-eye" aria-label="Show password">Show</button>
+              </div>
+            </div>
+            <div class="auth-options-row">
+              <label class="auth-chk-label">
+                <input type="checkbox" id="chk-auth-remember" checked>
+                <span>Keep me signed in</span>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-cta-gradient auth-submit-btn" id="btn-auth-signin-submit">Sign In to Workspace</button>
+
+            <div class="auth-divider"><span>or</span></div>
+
+            <div class="auth-alt-actions">
+              <button type="button" class="btn btn-sm" id="btn-auth-guest" style="flex:1;justify-content:center">Continue as Guest</button>
+            </div>
+          </form>
+
+          <!-- TAB 2: CREATE ACCOUNT -->
+          <form id="auth-pane-signup" class="auth-form-pane" style="display:none" autocomplete="on" novalidate>
+            <div class="auth-form-grid">
+              <div class="field full">
+                <label for="auth-up-name">Full Name</label>
+                <input type="text" id="auth-up-name" placeholder="e.g. Pramod Zach Jacob" autocomplete="name">
+              </div>
+              <div class="field full">
+                <label for="auth-up-email">Email Address</label>
+                <input type="email" id="auth-up-email" placeholder="you@example.com" autocomplete="email">
+              </div>
+              <div class="field">
+                <label for="auth-up-pass">Password (min 6 chars)</label>
+                <div class="auth-pass-wrap">
+                  <input type="password" id="auth-up-pass" placeholder="Create password" autocomplete="new-password">
+                  <button type="button" class="auth-eye-btn" id="btn-auth-up-eye" aria-label="Show password">Show</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="auth-up-confirm">Confirm Password</label>
+                <input type="password" id="auth-up-confirm" placeholder="Repeat password" autocomplete="new-password">
+              </div>
+            </div>
+            <div class="auth-options-row" style="margin-top:4px">
+              <label class="auth-chk-label">
+                <input type="checkbox" id="chk-auth-copy-guest">
+                <span>Import current Guest CVs into my new private account</span>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-cta-gradient auth-submit-btn" id="btn-auth-signup-submit">Create Account &amp; Sign In</button>
+          </form>
+
+          <div class="auth-alt-actions" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+            <button type="button" class="btn btn-sm" id="btn-auth-return-welcome">&larr; Back to Welcome Screen</button>
+            <button type="button" class="btn btn-sm btn-danger" id="btn-auth-clear-guest">Clear Guest Data</button>
+          </div>
+        </div>
+
+        <!-- VIEW B: SIGNED IN PROFILE & VAULT CONTROLS -->
+        <div id="auth-view-signedin" style="display:none">
+          <div class="auth-profile-hero">
+            <div class="auth-prof-avatar" id="auth-prof-avatar">US</div>
+            <div class="auth-prof-meta">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <strong id="auth-prof-name" style="font-size:15.5px">User</strong>
+                <span class="badge badge-green" id="auth-prof-provider">Local Vault</span>
+              </div>
+              <div class="muted" id="auth-prof-email">user@example.com</div>
+              <div class="auth-prof-stats" id="auth-prof-cvcount">1 saved CV in isolated account workspace</div>
+            </div>
+          </div>
+
+          <div class="auth-prof-section">
+            <label for="auth-prof-edit-name" style="font-size:11.5px;font-weight:700;color:var(--text-light)">Display Name</label>
+            <div class="auth-prof-name-row">
+              <input type="text" id="auth-prof-edit-name" placeholder="Your full name">
+              <button type="button" class="btn btn-sm btn-primary" id="btn-auth-save-name">Save</button>
+            </div>
+          </div>
+
+          <div class="auth-vault-cards">
+            <div class="auth-vault-row">
+              <div>
+                <strong>Isolated Account Storage</strong>
+                <div class="muted" style="font-size:11px" id="auth-vault-server-status">Saved locally in browser &amp; synced with workspace</div>
+              </div>
+              <span class="badge badge-green">Active</span>
+            </div>
+          </div>
+
+          <div class="auth-signedin-footer">
+            <div class="inline-actions">
+              <button type="button" class="btn btn-sm" id="btn-auth-export-backup">Export Account Backup</button>
+              <button type="button" class="btn btn-sm btn-danger" id="btn-auth-delete-account">Delete Account</button>
+              <button type="button" class="btn btn-sm btn-danger" id="btn-auth-confirm-delete" style="display:none">Confirm Delete?</button>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-auth-signout">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EXPANDED PARAGRAPH COMPOSER -->
+  <div class="modal-backdrop" id="modal-expand-text">
+    <div class="modal modal-expand-card" role="dialog" aria-modal="true" aria-labelledby="expand-modal-title">
+      <div class="modal-header">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0">
+          <strong id="expand-modal-title">Expanded Text Editor</strong>
+          <span class="badge badge-blue" id="expand-modal-stats">0 words</span>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-expand-close">Done</button>
+      </div>
+      <div class="modal-body" style="display:flex;flex-direction:column;gap:10px">
+        <textarea id="expand-modal-textarea" class="expand-modal-textarea" rows="14" placeholder="Write comfortably — changes sync live with your CV..."></textarea>
+        <div class="expand-modal-foot">
+          <span class="muted" style="font-size:11.5px">Live synced with your document &middot; Press <code>Ctrl + Enter</code> when finished</span>
+          <div class="inline-actions">
+            <button type="button" class="btn btn-sm" id="btn-expand-copy">Copy Text</button>
+            <button type="button" class="btn btn-sm btn-danger" id="btn-expand-clear">Clear</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-expand-done">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINT-ONLY ROOT & TOAST -->
+  <div id="print-root"></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/ats-engine.js"></script>
+  <script src="js/cover-letter.js"></script>
+  <script src="js/exporters.js"></script>
+  <script src="js/ocr-parser.js"></script>
+  <script src="js/photo-editor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
